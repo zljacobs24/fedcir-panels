@@ -205,9 +205,12 @@ function manualRoles(m) {
   const anyAuthor = rows.some((r) => r[1] === "w");
   return rows.filter((r) => r[0]).map(([n, k]) => [n, !anyAuthor && k === "j" ? "u" : k, ""]);
 }
+const roleRank = ([, k]) => k === "w" ? 0 : "cdp".includes(k) ? 1 : 2;
+const byRole = (roles) => roles && roles.map((r, i) => [r, i]).sort((a, b) => roleRank(a[0]) - roleRank(b[0]) || a[1] - b[1]).map(([r]) => r);
+/* Author first, then judges who wrote separately, then the others (owner, 2026-12-02). */
 function rolesOf(p) {
-  if (p.status === "manual") { const r = manualRoles(p.manual); return r.length ? r : null; }   // no judges yet = not checked
-  return p.match && ["ok", "check", "chosen"].includes(p.status) ? archiveRoles(p.match.d) : null;
+  if (p.status === "manual") { const r = manualRoles(p.manual); return r.length ? byRole(r) : null; }   // no judges yet = not checked
+  return p.match && ["ok", "check", "chosen"].includes(p.status) ? byRole(archiveRoles(p.match.d)) : null;
 }
 
 /* ---------- section 1: match table ---------- */
@@ -336,7 +339,7 @@ function issueLine(d) {
     if (ct) lab = lab.replace(/\bside A\b/, sideText(shortSide(ct.side_a))).replace(/\bside B\b/, sideText(shortSide(ct.side_b)));
     out.push(`${iss.issue}: ${lab}`);
   }
-  return out.join(" · ");
+  return out;
 }
 function renderResults() {
   const mine = new Set(st.j.filter(Boolean).map(ident));
@@ -363,16 +366,16 @@ function renderResults() {
     return h("div", { class: "group g-" + g },
       h("h3", {}, `${title} (${its.length})`),
       h("div", { class: "scroll" }, h("table", { class: "results" },
-        h("thead", {}, h("tr", {}, h("th", { class: "num" }, "#"), h("th", {}, "Case"), h("th", {}, "Panel and roles"))),
+        h("thead", {}, h("tr", {}, h("th", { class: "num" }, "#"), h("th", {}, "Case"), h("th", {}, "Status"), h("th", {}, "Issues and outcomes"), h("th", {}, "Panel and roles"))),
         h("tbody", {}, its.map((it) => resultRow(it, mine))))));
   }).filter(Boolean));
 }
 function resultRow(it, mine) {
   const p = it.p, d = p.match && p.status !== "manual" ? p.match.d : null;
-  const meta = d ? [`${caseTitle(p.match.name)}`, ` · ${d[F.appeals].replace(/; /g, ", ")} · decided ${fmtDate(d[F.date])}`,
-    d[F.rule36] ? " · Rule 36" : d[F.precedential] ? " · precedential" : " · nonprecedential", d[F.en_banc] ? " · en banc" : ""]
+  const meta = d ? [`${caseTitle(p.match.name)} · ${d[F.appeals].replace(/; /g, ", ")} · decided ${fmtDate(d[F.date])}`]
     : p.status === "manual" ? ["Panel entered by hand"] : [STATUS[p.status][0]];
-  const issues = d ? issueLine(p.match.i) : "";
+  const status = d ? (d[F.rule36] ? "Rule 36 judgment" : d[F.precedential] ? "Precedential" : "Nonprecedential") : "";
+  const issues = d ? issueLine(p.match.i) : [];
   const roles = it.roles || [];
   const panel = roles.length ? h("ul", { class: "roles" }, roles.map(([n, k, also]) => {
     const yours = mine.has(ident(n));
@@ -383,11 +386,14 @@ function resultRow(it, mine) {
   })) : h("span", { class: "muted" }, "—");
   return h("tr", {},
     h("td", { class: "num muted" }, it.n + 1),
-    h("td", {}, h("div", { class: "yours" }, p.text || p.raw),
-      h("div", { class: "small muted" }, meta, d && d[F.pdf] ? [" · ", h("a", { href: d[F.pdf], target: "_blank", rel: "noopener" }, "PDF")] : ""),
-      issues ? h("div", { class: "small issues" }, issues) : null,
+    h("td", { class: "case" }, h("div", { class: "yours" }, p.text || p.raw),
+      h("div", { class: "small muted" }, meta, d && d[F.pdf] ? [" · ", h("a", { href: d[F.pdf], target: "_blank", rel: "noopener" }, "PDF")] : "")),
+    h("td", { class: "status", "data-label": "Status" }, status ? h("span", { class: "prec" + (d[F.precedential] ? " is-prec" : "") }, status) : h("span", { class: "muted" }, "—"),
       d && d[F.en_banc] ? h("div", { class: "small muted" }, "En banc: who joined which opinion is not recorded.") : null),
-    h("td", {}, panel));
+    h("td", { class: "issues", "data-label": "Issues and outcomes" }, issues.length
+      ? h("ul", { class: "issue-list" }, issues.map((x) => h("li", {}, x)))
+      : h("span", { class: "muted" }, d && d[F.rule36] ? "None (no opinion)" : "—")),
+    h("td", { class: "panel", "data-label": "Panel and roles" }, panel));
 }
 
 /* ---------- wiring ---------- */
