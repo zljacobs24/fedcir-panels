@@ -30,6 +30,7 @@ FULL = ("results/full_v1_part*_claude-haiku-5-5.jsonl", "results/update_*_claude
 TEST = ("results/classification_test_50_claude-haiku-5-5_v2.jsonl", "samples/classification_test_50.csv")
 
 FAVORED = ["side_a", "side_b", "mixed", "other_unclear"]
+SEP_KIND = {"concurrence": "c", "dissent": "d", "partial dissent": "p"}
 DISPOSITIONS = ["affirmed", "reversed", "vacated", "vacated and remanded", "reversed and remanded",
                 "affirmed in part", "dismissed", "remanded", "other"]
 
@@ -99,6 +100,8 @@ def main():
             1 if "en banc" in r["flag"] else 0,
             1 if "superseded" in r["flag"] else 0,
             r["pdf_url"],
+            # separate opinions as [judge, kind]: c = concurrence, d = dissent, p = partial dissent (used by cases.html)
+            [[judge(s.split(": ")[1]), SEP_KIND[s.split(": ")[0]]] for s in r["separate_opinions"].split("; ") if ": " in s],
         ])
         dindex[r["key"]] = i
 
@@ -167,7 +170,7 @@ def main():
         "favored": FAVORED, "dispositions": DISPOSITIONS,
         "origin_case_types": origin_ctypes,
         "decision_fields": ["date", "name", "appeals", "origin", "rule36", "precedential", "pro_se", "panel",
-                            "author", "argued", "days", "en_banc", "superseded", "pdf"],
+                            "author", "argued", "days", "en_banc", "superseded", "pdf", "separate"],
         "decisions": dec_rows,
         "ruling_fields": ["decision", "code", "case_type", "favored", "disposition", "dissenters"],
         "rulings": rulings,

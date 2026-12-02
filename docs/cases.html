@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cited Cases · Federal Circuit Panels</title>
+<meta name="description" content="Paste the Federal Circuit cases you plan to cite, then add your panel: the page sorts the cases by what your judges did in them (wrote, joined, or wrote separately).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="cases-page">
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-inner">
+    <a class="brand" href="index.html">Federal Circuit Panels</a>
+    <div class="tabs">
+      <a href="index.html">Dashboard</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="contact.html">Report a problem</a>
+    </div>
+  </div>
+</nav>
+<header class="wrap">
+  <h1>Cited cases</h1>
+  <p class="lede">Paste the cases you plan to rely on and check how each was matched. On argument day, add your three
+    judges: the cases are sorted by what each of your judges did in them.</p>
+  <p class="banner">Test version, not yet listed in the site menu. Please send feedback.</p>
+  <p class="status" id="status">Loading…</p>
+</header>
+
+<main class="wrap">
+  <section id="list-section">
+    <h2>Your cases</h2>
+    <details id="list-box" open>
+    <summary id="list-summary">Your list</summary>
+    <p class="hint">One case per line: a full citation, a line copied from a table of authorities, or just the case name
+      (“Berkheimer v. HP”). A year helps the match. Supreme Court cases, other courts, and statutes are skipped.</p>
+    <textarea id="paste" rows="8" spellcheck="false" aria-label="Your cases, one per line"
+      placeholder="Berkheimer v. HP Inc., 881 F.3d 1360 (Fed. Cir. 2018)&#10;Enfish, LLC v. Microsoft Corp., 822 F.3d 1327 (Fed. Cir. 2016)&#10;American Axle v. Neapco (2020)"></textarea>
+    <div class="toolbar-left">
+      <button class="print-btn primary" id="match">Match cases</button>
+      <button class="print-btn" id="clear-list">Clear list</button>
+    </div>
+    <p class="notice" id="privacy"><strong>Your list stays in this browser.</strong> It is not sent to this site or saved
+      anywhere else. To open it on another device, use “Copy private link” below: the list travels inside the link itself.</p>
+    <div id="matches"></div>
+    <div class="toolbar-left" id="link-tools" hidden>
+      <button class="print-btn" id="copy-link">Copy private link</button>
+      <span class="hint" id="link-status"></span>
+    </div>
+    <input class="linkbox" id="link-box" readonly hidden aria-label="Private link to your list">
+    </details>
+  </section>
+
+  <section id="panel-section">
+    <h2>Your panel</h2>
+    <div class="controls" id="pickers"></div>
+    <div class="toolbar-left"><button class="print-btn" id="clear-judges">Clear judges</button>
+      <button class="print-btn" id="print">Print</button></div>
+  </section>
+
+  <section id="results-section">
+    <h2>Your cases, by what your judges did</h2>
+    <p class="print-only" id="print-line"></p>
+    <div id="summary"></div>
+    <div id="results"></div>
+  </section>
+
+  <section class="method" id="how">
+    <h2>How this works</h2>
+    <ul>
+      <li><strong>What is covered:</strong> Federal Circuit opinions and Rule 36 judgments posted on the court's website from
+        2015 on. For earlier cases, enter the panel by hand. Replaced opinions (for example, an opinion modified on
+        rehearing) are not offered; the version that replaced them is.</li>
+      <li><strong>Matching</strong> uses the party names and the year, because the archive does not record reporter
+        citations (such as 822 F.3d 1327). Check every match marked “Check,” and use the matched decision's appeal number
+        and date to confirm.</li>
+      <li><strong>Roles</strong> come from the opinion's first pages: the judge who wrote the opinion, judges who wrote a
+        concurrence or dissent, and the others, who joined. Who joined a concurrence or dissent is not recorded; in
+        en banc cases, the page shows only who wrote. A per curiam opinion or Rule 36 judgment has no author.</li>
+      <li><strong>Visiting judges:</strong> Judge Stark's earlier panels as a visiting district judge count as his.</li>
+      <li><strong>Issues</strong> are the AI's coding of each issue the court decided (see the <a href="methodology.html">methodology</a>).
+        Some errors are expected; read the opinion before relying on it.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Source: opinions, judgments, argument recordings, and calendars posted by the U.S. Court of Appeals for the
+    Federal Circuit on its website. Not affiliated with the court. Not legal advice.</p>
+</footer>
+<script src="cases.js"></script>
+</body>
+</html>
