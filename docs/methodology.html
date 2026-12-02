@@ -13,8 +13,9 @@
     <a class="brand" href="index.html">Federal Circuit Panels</a>
     <div class="tabs">
       <a href="index.html">Dashboard</a>
+      <a href="cases.html">Cited cases</a>
       <a href="methodology.html" aria-current="page">Methodology</a>
-      <a href="contact.html" id="nav-report">Report a problem</a>
+      <a href="contact.html" id="nav-report">Report<span class="tab-long"> a problem</span></a>
     </div>
   </div>
 </nav>
@@ -34,6 +35,7 @@
     <li><a href="#panels">Panels of past sessions</a></li>
     <li><a href="#session-opinions">Opinions in a session</a></li>
     <li><a href="#other">Sitting together, authorship, timing, and Rule 36</a></li>
+    <li><a href="#cited">Cited cases page</a></li>
     <li><a href="#excluded">What is left out</a></li>
     <li><a href="#accuracy">Accuracy check</a></li>
     <li><a href="#limits">Known limits</a></li>
@@ -164,6 +166,26 @@
       opinions).</li>
     <li><strong>Rule 36 rate</strong>: Rule 36 judgments as a share of all decisions in cases the judge sat on. When a case is
       selected, only cases from the same origin and with the same argued / on-the-briefs status are counted.</li>
+  </ul>
+
+  <h2 id="cited">Cited cases page</h2>
+  <p>The <a href="cases.html">Cited cases</a> page is for argument preparation: paste the cases you plan to rely on, check how
+    each was matched, and on argument day choose your three judges. Your cases are then grouped by what your judges did in
+    them: wrote the opinion, wrote separately (a concurrence or dissent), joined, or none of your judges.</p>
+  <ul>
+    <li><strong>What is covered:</strong> Federal Circuit opinions and Rule 36 judgments from 2015 on, the same archive as the
+      dashboard. Supreme Court cases, other courts, and statutes are skipped. For an earlier Federal Circuit case, you can
+      enter the panel by hand.</li>
+    <li><strong>Matching</strong> uses the party names and the year, because the archive does not record reporter citations.
+      A line the page is not sure about is marked “Check,” with its best guess shown; you can pick another decision, enter the
+      panel by hand, or leave the case out.</li>
+    <li><strong>Roles</strong> come from the opinion's first pages, read by text rules, not AI: the judge who wrote the
+      opinion, judges who wrote a concurrence or dissent, and the others, who joined. Who joined a concurrence or dissent is
+      not recorded; in en banc cases, only who wrote is shown. Per curiam opinions and Rule 36 judgments have no author. Judge
+      Stark's earlier panels as a visiting district judge count as his.</li>
+    <li><strong>Issues and outcomes</strong> shown for each case are the AI's coding described above.</li>
+    <li><strong>Privacy:</strong> your list stays in your browser and is not sent to this site. The “Copy private link” button
+      puts the list inside the link itself, so anyone you send the link to can see it.</li>
   </ul>
 
   <h2 id="excluded">What is left out</h2>

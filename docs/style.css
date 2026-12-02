@@ -183,7 +183,10 @@ footer { color: var(--muted); font-size: 12px; padding: 24px 16px 40px; }
 .topnav .tabs a { padding: 6px 12px; border-radius: 6px; color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500; }
 .topnav .tabs a:hover { background: var(--row-hi); color: var(--text); }
 .topnav .tabs a[aria-current="page"] { background: var(--bg); color: var(--text); font-weight: 650; box-shadow: inset 0 0 0 1px var(--line); }
-@media (max-width: 480px) { .topnav .brand { display: none; } .topnav-inner { justify-content: center; } .topnav .tabs a { padding: 6px 9px; } }
+.topnav .tabs a { white-space: nowrap; }
+@media (max-width: 480px) { .topnav .brand { display: none; } .topnav-inner { justify-content: center; } .topnav .tabs { gap: 2px; }
+  .topnav .tabs a { padding: 6px 8px; } .topnav .tab-long { display: none; } }
+@media (max-width: 360px) { .topnav .tabs a { padding: 5px 5px; font-size: 13px; } }
 [id] { scroll-margin-top: 60px; }  /* anchor links land below the sticky menu */
 .contact-box { background: var(--panel); border-radius: 8px; padding: 14px 16px; margin: 8px 0 4px; }
 .contact-box p { margin: 10px 0 0; }
