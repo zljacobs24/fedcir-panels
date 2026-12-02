@@ -245,7 +245,7 @@ const STATUS = {
 };
 function renderMatches() {
   const el = $("matches");
-  if (!lines.length) { el.replaceChildren(); $("link-tools").hidden = true; $("list-summary").textContent = "Your list"; return; }
+  if (!lines.length) { el.replaceChildren(); $("link-tools").hidden = true; return; }
   $("link-tools").hidden = false;
   const has = (p) => p.manual && p.manual.rows && p.manual.rows.some((r) => r[0]);
   const c = { matched: 0, check: 0, hand: 0, entered: 0, skipped: 0, out: 0 };
@@ -284,11 +284,8 @@ function renderMatches() {
   const countLine = [`${lines.length} cases: ${c.matched} matched`, c.check && `${c.check} to check`,
     c.hand && `${c.hand} to enter by hand`, c.entered && `${c.entered} entered by hand`,
     c.skipped && `${c.skipped} skipped (not Federal Circuit)`, c.out && `${c.out} left out by you`].filter(Boolean).join(", ") + ".";
-  $("list-summary").textContent = "Your list: " + countLine;
   el.replaceChildren(
-    h("p", { class: "hint" }, [`${lines.length} cases: ${c.matched} matched`, c.check && `${c.check} to check`,
-      c.hand && `${c.hand} to enter by hand`, c.entered && `${c.entered} entered by hand`,
-      c.skipped && `${c.skipped} skipped (not Federal Circuit)`, c.out && `${c.out} left out by you`].filter(Boolean).join(", ") + "."),
+    h("p", { class: "hint" }, countLine),
     h("div", { class: "scroll" }, h("table", { class: "match" },
       h("thead", {}, h("tr", {}, h("th", { class: "num" }, "#"), h("th", {}, "Your line"), h("th", {}, "Matched decision"), h("th", {}, "Panel"))),
       h("tbody", {}, rows))));
@@ -406,8 +403,7 @@ async function main() {
   $("status").textContent = `Decisions from ${fmtDate("2015-01-01")} through ${fmtDate(A.meta.latest_decision)}.`;
   prepare(); buildJudgeOpts();
   $("paste").value = st.text;
-  if (st.text.trim()) $("list-box").open = false;   // a saved list: fold it, so the panel and results come first
-  $("match").onclick = () => { st.text = $("paste").value; save(); update(); $("list-box").open = true; };
+  $("match").onclick = () => { st.text = $("paste").value; save(); update(); };
   $("clear-list").onclick = () => {
     if (st.text.trim() && !confirm("Clear your list of cases from this browser?")) return;
     st.text = ""; st.picks = {}; st.manual = {}; $("paste").value = ""; save(); update(); $("link-box").hidden = true;

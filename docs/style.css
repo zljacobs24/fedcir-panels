@@ -238,7 +238,8 @@ a.button:hover { filter: brightness(1.1); }
 
 /* cited cases page (cases.html) */
 textarea { width: 100%; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text);
-  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; resize: vertical; }
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; resize: none; display: block; }
+body.cases-page .lede { max-width: none; }
 .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
 .print-btn.primary { background: var(--link); color: var(--bg); border-color: var(--link); font-weight: 600; }
 .print-btn.primary:hover { filter: brightness(1.1); background: var(--link); }
@@ -281,6 +282,3 @@ ul.roles .role.sep { display: inline-block; font-weight: 600; padding: 0 6px; bo
   body.cases-page .group h3 { margin-top: 8px; }
   ul.roles .role.sep { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-#list-box > summary { cursor: pointer; font-weight: 600; padding: 6px 0; color: var(--text); }
-#list-box > summary:hover { color: var(--link); }
-#list-box:not([open]) > summary::after { content: " (show)"; font-weight: 400; color: var(--link); }
