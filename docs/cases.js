@@ -372,7 +372,7 @@ function renderResults() {
 }
 function resultRow(it, mine) {
   const p = it.p, d = p.match && p.status !== "manual" ? p.match.d : null;
-  const meta = d ? [`${caseTitle(p.match.name)} · ${d[F.appeals].replace(/; /g, ", ")} · decided ${fmtDate(d[F.date])}`]
+  const meta = d ? [`Decided ${fmtDate(d[F.date])}`]   // the matched name and appeal number are in the match table above
     : p.status === "manual" ? ["Panel entered by hand"] : [STATUS[p.status][0]];
   const status = d ? (d[F.rule36] ? "Rule 36 judgment" : d[F.precedential] ? "Precedential" : "Nonprecedential") : "";
   const issues = d ? issueLine(p.match.i) : [];
