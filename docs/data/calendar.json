@@ -1,5 +1,5 @@
 {
- "read": "2026-12-01 12:53 UTC",
+ "read": "2026-12-02 12:46 UTC",
  "calendars": [
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
@@ -8,13 +8,14 @@
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-January2027.pdf",
-   "revised": "November 20, 2026",
+   "revised": "December 1, 2026",
    "sessions": 12
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-November2026.pdf",
    "revised": "November 9, 2026",
-   "sessions": 13
+   "sessions": 13,
+   "archived": true
   }
  ],
  "sessions": [
@@ -1063,12 +1064,6 @@
      "argued": true
     },
     {
-     "appeal": "25-1708",
-     "origin": "PTO",
-     "name": "CAB v. Squires",
-     "argued": true
-    },
-    {
      "appeal": "25-1962",
      "origin": "CAVC",
      "name": "Cain v. Collins",
@@ -1078,6 +1073,12 @@
      "appeal": "25-2020",
      "origin": "DCT",
      "name": "Radius Health, Inc. v. Orbicular Pharmaceutical Technologies Private Ltd.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2028",
+     "origin": "CFC",
+     "name": "Fletcher v. US",
      "argued": true
     },
     {
@@ -1271,15 +1272,15 @@
      "argued": true
     },
     {
-     "appeal": "26-1867",
-     "origin": "CAVC",
-     "name": "El Malik v. Collins",
+     "appeal": "26-1096",
+     "origin": "MSPB",
+     "name": "Ardon v. MSPB",
      "argued": false
     },
     {
-     "appeal": "26-1931",
-     "origin": "CAVC",
-     "name": "El Malik v. Collins",
+     "appeal": "26-1747",
+     "origin": "MSPB",
+     "name": "Ardon v. DOJ",
      "argued": false
     }
    ]
