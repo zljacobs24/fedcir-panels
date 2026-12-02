@@ -244,8 +244,10 @@ function decLabel(x) {
 const STATUS = {
   ok: ["Matched", "ok"], chosen: ["Matched (your choice)", "ok"], check: ["Check", "check"], none: ["Not found", "check"],
   manual: ["Entered by hand", "ok"], early: ["Before 2015: enter by hand", "check"], skip: ["Left out (your choice)", "muted"],
-  supreme: ["Supreme Court: skipped", "muted"], other: ["Not a Federal Circuit case: skipped", "muted"],
+  supreme: ["Skipped", "muted"], other: ["Skipped", "muted"],
 };
+/* Why a line was skipped: shown as the chip's tooltip and in the results' "Not checked" group. */
+const REASON = { supreme: "Supreme Court case: skipped", other: "Not a Federal Circuit case: skipped" };
 function renderMatches() {
   const el = $("matches");
   if (!lines.length) { el.replaceChildren(); $("link-tools").hidden = true; return; }
@@ -260,7 +262,8 @@ function renderMatches() {
     else c.skipped++;
   }
   const rows = lines.map((p, n) => {
-    const [label, cls] = p.status === "manual" && !has(p) ? [p.kind === "early" ? "Before 2015: enter the panel by hand" : "Enter the panel by hand", "check"] : STATUS[p.status];
+    const [label, cls] = p.status === "manual" && !has(p) ? ["Enter by hand", "check"] : STATUS[p.status];
+    const tip = REASON[p.status] || (p.status === "manual" && p.kind === "early" ? "Before 2015: not in the archive, so enter the panel by hand" : null);
     let pick = null;
     if (p.kind === "case" || p.kind === "early") {
       const val = p.status === "manual" ? "manual" : p.status === "skip" ? "none" : p.match ? decId(p.match.d) : "";
@@ -281,7 +284,7 @@ function renderMatches() {
     return h("tr", { class: "st-" + cls },
       h("td", { class: "num muted" }, n + 1),
       h("td", { class: "yours" }, p.text || p.raw),
-      h("td", { class: "mstatus" }, h("span", { class: "chip " + cls }, label)),
+      h("td", { class: "mstatus" }, h("span", { class: "chip " + cls, title: tip }, label)),
       h("td", { class: "mpick" }, pick || ""),
       h("td", { class: "small" }, panelCell));
   });
@@ -374,7 +377,7 @@ function renderResults() {
 function resultRow(it, mine) {
   const p = it.p, d = p.match && p.status !== "manual" ? p.match.d : null;
   const meta = d ? [`Decided ${fmtDate(d[F.date])}`]   // the matched name and appeal number are in the match table above
-    : p.status === "manual" ? ["Panel entered by hand"] : [STATUS[p.status][0]];
+    : p.status === "manual" ? [it.roles ? "Panel entered by hand" : "Panel not entered yet"] : [REASON[p.status] || STATUS[p.status][0]];
   const status = d ? (d[F.rule36] ? "Rule 36 judgment" : d[F.precedential] ? "Precedential" : "Nonprecedential") : "";
   const issues = d ? issueLine(p.match.i) : [];
   const roles = it.roles || [];
