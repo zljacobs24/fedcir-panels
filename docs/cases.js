@@ -281,7 +281,8 @@ function renderMatches() {
     return h("tr", { class: "st-" + cls },
       h("td", { class: "num muted" }, n + 1),
       h("td", { class: "yours" }, p.text || p.raw),
-      h("td", {}, h("span", { class: "chip " + cls }, label), pick ? h("div", {}, pick) : null),
+      h("td", { class: "mstatus" }, h("span", { class: "chip " + cls }, label)),
+      h("td", { class: "mpick" }, pick || ""),
       h("td", { class: "small" }, panelCell));
   });
   const countLine = [`${lines.length} cases: ${c.matched} matched`, c.check && `${c.check} to check`,
@@ -290,7 +291,7 @@ function renderMatches() {
   el.replaceChildren(
     h("p", { class: "hint" }, countLine),
     h("div", { class: "scroll" }, h("table", { class: "match" },
-      h("thead", {}, h("tr", {}, h("th", { class: "num" }, "#"), h("th", {}, "Your line"), h("th", {}, "Matched decision"), h("th", {}, "Panel"))),
+      h("thead", {}, h("tr", {}, h("th", { class: "num" }, "#"), h("th", {}, "Your line"), h("th", {}, "Match"), h("th", {}, "Matched decision"), h("th", {}, "Panel"))),
       h("tbody", {}, rows))));
 }
 /* Hand entry (pre-2015 cases, or a case the archive doesn't have): three judges and what each did. */

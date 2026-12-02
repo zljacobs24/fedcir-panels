@@ -249,7 +249,9 @@ body.cases-page .lede { max-width: none; }
 .chip.ok { background: var(--row-hi); color: var(--text); }
 .chip.check { background: var(--warn-bg); color: var(--warn-text); }
 table.match td.yours { max-width: 32ch; }
-table.match select.pick { margin-top: 4px; max-width: 46ch; width: 100%; font-size: 13px; }
+table.match select.pick { max-width: 46ch; width: 100%; font-size: 13px; }
+table.match td.mstatus { width: 1%; }
+table.match td.mstatus .chip { white-space: normal; min-width: 7em; }
 table.match tr.st-muted td { color: var(--muted); }
 .manual .mrow { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
 .manual select { font-size: 13px; padding: 3px 6px; }
@@ -282,6 +284,7 @@ ul.roles .role.sep { display: inline-block; font-weight: 600; padding: 0 6px; bo
   table.results td[data-label] { margin-top: 6px; white-space: normal; }
   table.results td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--text-2); font-weight: 400; }
   table.match select.pick { max-width: 100%; }
+  table.match td.mstatus, table.match td.mpick { margin-top: 4px; }
   .scroll:has(> table.match), .scroll:has(> table.results) { overflow-x: visible; }
 }
 @media print {
