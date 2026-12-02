@@ -216,6 +216,35 @@ def main():
                         and r.get("panel") == rv["panel"] and r.get("decided_iso", "9") <= rv["decided_iso"]
                         and "superseded" not in r["flag"]):
                     r["flag"] = ", ".join(filter(None, [r["flag"], "superseded by revised opinion"]))
+    # Re-issues posted without "revised" in the title (added 2026-12-02): an earlier opinion in the same appeal(s) with the
+    # same panel is also replaced when the later one (a) carries the same "Decided" date, (b) repeats at least 85% of the
+    # earlier text, or (c) says the earlier opinion "is withdrawn, and this opinion substituted therefor". Second rulings
+    # (Supreme Court remands, second appeals, separate opinions denying rehearing) share at most ~80% and have new dates.
+    def shingles(r):
+        p = os.path.join(TXT_DIR, r["key"] + ".txt")
+        w = re.findall(r"[a-z0-9]+", open(p).read().lower()) if os.path.exists(p) else []
+        return {" ".join(w[i:i + 6]) for i in range(len(w) - 5)}
+    groups = collections.defaultdict(list)
+    for r in records.values():
+        if r.get("doc_type") == "Opinion" and r.get("appeal_numbers") and r.get("panel") and "error" not in r.get("flag", ""):
+            groups[(r["appeal_numbers"], r["panel"])].append(r)
+    for g in groups.values():
+        if len(g) < 2: continue
+        g.sort(key=lambda r: (r["posted"], r["key"]))
+        sh = {r["key"]: shingles(r) for r in g}
+        for i, new in enumerate(g):
+            new_text = re.sub(r"\s+", " ", open(os.path.join(TXT_DIR, new["key"] + ".txt")).read())
+            for old in g[:i]:
+                if "superseded" in old["flag"] or old["posted"] == new["posted"]: continue
+                a_, b_ = sh[old["key"]], sh[new["key"]]
+                overlap = len(a_ & b_) / max(1, min(len(a_), len(b_)))
+                if (old.get("decided_iso") == new.get("decided_iso") or overlap >= 0.85
+                        or "is withdrawn, and this opinion substituted therefor" in new_text):
+                    old["flag"] = ", ".join(filter(None, [old["flag"], "superseded by revised opinion"]))
+    # An order correcting an opinion is posted like an opinion but decides nothing; the corrected opinion counts instead
+    for r in records.values():
+        if r.get("doc_type") == "Opinion" and re.search(r"\border correcting\b", r.get("case_name", "")) and "superseded" not in r["flag"]:
+            r["flag"] = ", ".join(filter(None, [r["flag"], "superseded by revised opinion (order correcting an opinion)"]))
     save(records, not a.no_push, done)
     flags = collections.Counter(f for r in records.values() for f in (r.get("flag") or "").split(", ") if f)
     log(f"DONE: {done} decisions; flags: {dict(flags)}")
