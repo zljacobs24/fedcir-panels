@@ -1,14 +1,14 @@
 {
- "read": "2026-12-03 12:58 UTC",
+ "read": "2026-12-04 11:39 UTC",
  "calendars": [
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
-   "revised": "November 13, 2026",
+   "revised": "December 3, 2026",
    "sessions": 13
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-January2027.pdf",
-   "revised": "December 1, 2026",
+   "revised": "December 3, 2026",
    "sessions": 12
   },
   {
@@ -808,12 +808,6 @@
    "courtroom": "201",
    "cases": [
     {
-     "appeal": "25-1245",
-     "origin": "MSPB",
-     "name": "Litton v. DOJ",
-     "argued": true
-    },
-    {
      "appeal": "25-1756",
      "origin": "PTO",
      "name": "ModernaTX, Inc. v. BioNTech SE",
@@ -997,7 +991,7 @@
    "panel": "M",
    "date": "2026-12-15",
    "time": "2:00P.M.",
-   "courtroom": "201",
+   "courtroom": "402",
    "cases": [
     {
      "appeal": "25-1570",
@@ -1158,15 +1152,15 @@
      "argued": true
     },
     {
-     "appeal": "25-1989",
-     "origin": "DCT",
-     "name": "Sanho Corp. v. Kaijet Technology International Limited, Inc.",
+     "appeal": "25-1910",
+     "origin": "PTO",
+     "name": "In Re Quartz Auto Technologies LLC",
      "argued": true
     },
     {
-     "appeal": "25-2004",
-     "origin": "PTO",
-     "name": "CPR Certification, LLC v. CPR, LLC",
+     "appeal": "25-1989",
+     "origin": "DCT",
+     "name": "Sanho Corp. v. Kaijet Technology International Limited, Inc.",
      "argued": true
     },
     {
