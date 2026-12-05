@@ -1,10 +1,10 @@
 {
- "read": "2026-12-04 11:39 UTC",
+ "read": "2026-12-05 11:33 UTC",
  "calendars": [
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
-   "revised": "December 3, 2026",
-   "sessions": 13
+   "revised": "December 4, 2026",
+   "sessions": 14
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-January2027.pdf",
@@ -997,6 +997,20 @@
      "appeal": "25-1570",
      "origin": "DCT",
      "name": "Ravgen, Inc. v. Laboratory Corporation of America Holdings",
+     "argued": true
+    }
+   ]
+  },
+  {
+   "panel": "N",
+   "date": "2026-12-15",
+   "time": "2:00P.M.",
+   "courtroom": "402",
+   "cases": [
+    {
+     "appeal": "25-1245",
+     "origin": "MSPB",
+     "name": "Litton v. DOJ",
      "argued": true
     }
    ]
