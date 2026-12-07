@@ -1,0 +1,112 @@
+{
+ "source": "https://www.cafc.uscourts.gov/home/oral-argument/daily-schedule/",
+ "note": "Panels read from the court's daily schedule on argument days; kept after the court removes them. Written by scripts/fetch_panels.py.",
+ "days": {
+  "2026-12-07": {
+   "sessions": [
+    {
+     "panel": "B",
+     "time": "10:00 a.m.",
+     "courtroom": "201",
+     "judges": [
+      "Dyk",
+      "Prost",
+      "Hughes"
+     ],
+     "read": "2026-12-07 14:07 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "24-1817",
+       "name": "Messal v. MSPB",
+       "origin": "MSPB"
+      },
+      {
+       "appeal": "25-1435",
+       "name": "Sony Interactive Entertainment LLC v. Quantum Imaging LLC",
+       "origin": "PTO"
+      },
+      {
+       "appeal": "25-1740",
+       "name": "Broadcom Corporation v. Netflix, Inc.",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "25-1761",
+       "name": "Price v. US",
+       "origin": "CFC"
+      }
+     ]
+    },
+    {
+     "panel": "C",
+     "time": "10:00 a.m.",
+     "courtroom": "402",
+     "judges": [
+      "Lourie",
+      "Stoll",
+      "Stark"
+     ],
+     "read": "2026-12-07 14:07 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1576",
+       "name": "Nice North America LLC v. ITC",
+       "origin": "ITC"
+      },
+      {
+       "appeal": "25-1848",
+       "name": "Mazur v. Collins",
+       "origin": "CAVC"
+      },
+      {
+       "appeal": "25-1903",
+       "name": "DBR Finance, Inc. v. Rugged Cross Hunting Blinds, LLC",
+       "origin": "PTO"
+      },
+      {
+       "appeal": "26-1828",
+       "name": "9878866 Canada Inc. v. Intake Breathing Technology, LLC",
+       "origin": "DCT"
+      }
+     ]
+    },
+    {
+     "panel": "D",
+     "time": "10:00 a.m.",
+     "courtroom": "203",
+     "judges": [
+      "Reyna",
+      "Taranto",
+      "Cunningham"
+     ],
+     "read": "2026-12-07 14:07 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1434",
+       "name": "Vanda Pharmaceuticals Inc. v. US",
+       "origin": "CFC"
+      },
+      {
+       "appeal": "25-1646",
+       "name": "Omni MedSci, Inc. v. Apple Inc.",
+       "origin": "PTO"
+      },
+      {
+       "appeal": "25-2070",
+       "name": "Palmetto State Armory, LLC v. Shield Arms, LLC",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "25-2123",
+       "name": "SilcoTek Corp. v. Waters Corporation",
+       "origin": "DCT"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

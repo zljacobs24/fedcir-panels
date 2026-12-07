@@ -32,6 +32,7 @@
     <li><a href="#sides">Sides</a></li>
     <li><a href="#votes">How votes are counted</a></li>
     <li><a href="#compare">Comparing a judge with the court</a></li>
+    <li><a href="#court-panels">Panels from the court's daily schedule</a></li>
     <li><a href="#panels">Panels of past sessions</a></li>
     <li><a href="#session-opinions">Opinions in a session</a></li>
     <li><a href="#other">Sitting together, authorship, timing, and Rule 36</a></li>
@@ -121,12 +122,26 @@
     <li>A judge's own votes are part of the court's figure, which makes differences slightly harder to find, not easier.</li>
   </ul>
 
+  <h2 id="court-panels">Panels from the court's daily schedule</h2>
+  <p>On argument days the court posts each panel's judges on its
+    <a href="https://www.cafc.uscourts.gov/home/oral-argument/daily-schedule/" target="_blank" rel="noopener">daily schedule</a>
+    about one hour before the session (for 10 a.m. sessions, around 9 a.m.; sometimes a minute or two later). On each argument
+    day, an automatic job reads that page once a minute from shortly before then until every session's judges are posted, and
+    saves them. The dashboard then fills in the judges and says when they were read. Expect them a few minutes after the court
+    posts them: the time to save and republish the site, plus any delay in starting the job. A dashboard left open checks for
+    them every two minutes.</p>
+  <p>Before saving, the job checks that the cases on the page are on that day's argument calendar, so an earlier day's
+    schedule is never saved under the wrong date. The court's page shows only the current day, so the saved panels are kept,
+    and a session keeps its panel from argument day on. If the court changes a panel later the same day, the new names replace
+    the old. The court lists judges by surname; a name that is not a Federal Circuit judge's is counted as a visiting judge.</p>
+
   <h2 id="panels">Panels of past sessions</h2>
   <p>All cases in an argument session, argued or submitted on the briefs, go to the same panel, and every decision names its
     panel. So once any case in a past session has been decided, the dashboard fills in that session's panel from the decision
     and says which decision it came from. If decided cases in one session name different panels (a judge may have been replaced
     for a case, for example after a recusal), the dashboard lists them and fills in nothing. Until a case in the session is
-    decided, the judges are entered by the user. Sessions stay on the dashboard after the court takes its monthly calendar down.
+    decided, the panel comes from the court's daily schedule (for sessions from December 7, 2026 on) or is entered by the
+    user. Sessions stay on the dashboard after the court takes its monthly calendar down.
     The date list shows sessions from the past 12 months and all upcoming ones; older sessions are kept in the data file but
     not shown.</p>
   <p>While fewer than three judges are chosen (for example on argument morning, before the court posts the panel), the
@@ -134,7 +149,7 @@
     for a panel judge.</p>
 
   <h2 id="session-opinions">Opinions in a session</h2>
-  <p>For a session on the court's calendar whose panel is known (for now, from the court's decisions in that session), the
+  <p>For a session on the court's calendar whose panel is known (from the court's daily schedule, or from the court's decisions in that session), the
     dashboard lists each case as decided or pending. For a decided case it shows the author (or "per curiam" or "Rule 36"), the
     decision date, and the days since argument. For pending cases it shows the days since argument next to each judge's
     median days to a signed opinion, from the Judges table. It also counts the signed opinions each judge has written in the
@@ -219,12 +234,14 @@
       secrets, contract, and antitrust) and settlement-agreement disputes.</li>
     <li>The pro se flag does not say which side was pro se, and it counts a lawyer representing themselves as pro se.</li>
     <li>The argument date is the date the recording was posted, which is normally, but not always, the argument date.</li>
-    <li>For an upcoming session, the panel is entered by the user; the court posts the actual panel on its daily schedule
-      about one hour before argument and removes it after the day.</li>
+    <li>For an upcoming session, the panel is entered by the user until the court posts it on its daily schedule, about one
+      hour before argument. A judge replaced for a single case after the panel is posted (for example after a recusal) is not
+      detected until that case is decided. Sessions before December 7, 2026 have a panel only once a case is decided.</li>
   </ul>
 
   <h2 id="updates">Updates</h2>
-  <p>The argument calendar is re-read every morning. New decisions are added every week, read by the same text rules and
+  <p>The argument calendar is re-read every morning, and on argument days the panels are read from the court's daily
+    schedule as soon as they are posted. New decisions are added every week, read by the same text rules and
     coded by the same AI model with the same instructions. If the AI coding is ever redone with a different model, the
     dashboard will say so and name the new version.</p>
 

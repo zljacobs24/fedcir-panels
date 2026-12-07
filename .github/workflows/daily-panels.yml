@@ -1,0 +1,38 @@
+# Argument days: read the judges' names from the court's daily schedule page as soon as they are posted
+# (about one hour before each session), save them to docs/data/panels.json, and push, so the site republishes.
+# See scripts/fetch_panels.py. On days with no session on the calendar the job ends at once.
+# GitHub often starts scheduled jobs late, so each run starts well before the panels are due and then waits;
+# the script reads the page once a minute from 10 minutes before the expected posting time until the judges appear.
+# Times are UTC (GitHub has no time zones): 12:17 UTC = 7:17 a.m. EST / 8:17 a.m. EDT; 13:47 UTC is a backup in case the
+# first run is skipped (it finds the panels already saved and ends); 16:47 UTC = 11:47 a.m. EST / 12:47 p.m. EDT, for
+# afternoon (2 p.m.) sessions.
+name: Daily panels
+on:
+  schedule:
+    - cron: "17 12 * * 1-5"
+    - cron: "47 13 * * 1-5"
+    - cron: "47 16 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      window:
+        description: "morning (sessions before noon) or afternoon"
+        default: morning
+permissions:
+  contents: write
+concurrency:
+  group: panels
+  cancel-in-progress: false
+jobs:
+  panels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read panels
+        run: |
+          git config user.name zljacobs24
+          git config user.email zljacobs24@users.noreply.github.com
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then W="${{ inputs.window }}";
+          elif [ "${{ github.event.schedule }}" = "47 16 * * 1-5" ]; then W=afternoon; else W=morning; fi
+          git pull -q --rebase origin main   # the calendar job may have pushed since checkout
+          python3 scripts/fetch_panels.py --watch "$W" --push

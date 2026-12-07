@@ -1,5 +1,6 @@
 /* Federal Circuit Panels dashboard. Every number is counted here, in the browser, from
-   data/archive.json (one row per decision and one per AI-coded issue) and data/calendar.json.
+   data/archive.json (one row per decision and one per AI-coded issue), data/calendar.json, and data/panels.json
+   (judges read from the court's daily schedule on argument days, by scripts/fetch_panels.py).
    The counting rules are written out in CLAUDE.md ("Methodology: dashboard statistics") and, for readers,
    in methodology.html. Two modes: "session" (a case on the court's calendar) and "free" (any panel, no case). */
 "use strict";
@@ -14,7 +15,7 @@ const DISP_BUCKET = ["aff", "rev", "vac", "vac", "rev", "part", "dism", "vac", "
 const DISP_NAME = { aff: "affirmed", rev: "reversed", vac: "vacated/remanded", part: "affirmed in part", dism: "dismissed", other: "other" };
 const VIS = "VISITING";
 
-let A, CAL;                 // archive, calendar
+let A, CAL, PAN = { days: {} };   // archive, calendar, panels from the court's daily schedule
 let jkey = [];              // judge index -> grouping key (visiting judges share one key)
 let issueByCode = {};
 const quoteCache = {};
@@ -190,14 +191,16 @@ function selectCase(c) {
 
 /* ---------- session authorship tracker ---------- */
 /* Shown only for calendar sessions whose panel is known. For now that means: the session's decided cases all name one
-   3-judge panel (decidedPanel). The morning panel reader will add panels read from the court's daily schedule.
+   3-judge panel (decidedPanel), or, before any case is decided, the court's daily schedule named it (courtPanel).
    Facts: each case decided or pending; author, date, and days from argument; signed opinions per judge so far.
    Mark: the judges with the fewest signed opinions so far, when not all three are tied and a case is pending. The
    court has historically spread signed opinions evenly within a session (CLAUDE.md, "Session authorship check"), so
    this is a prediction from that pattern, never a guarantee, and the page says so in plain words, with no percentages. */
 function knownPanel(sess) {
   const kp = decidedPanel(sess);
-  return kp && kp.panels.length === 1 && kp.panels[0].idx.length === 3 ? kp.panels[0] : null;
+  if (kp) return kp.panels.length === 1 && kp.panels[0].idx.length === 3 ? { ...kp.panels[0], source: "decisions" } : null;
+  const cp = courtPanel(sess);
+  return cp && cp.idx.every((j) => j >= 0) ? { ...cp, source: "court" } : null;
 }
 function caseDecision(sess, c) {
   return A.decisions.filter((d) => d[F.date] >= sess.date && !d[F.enbanc] && !d[F.sup] && d[F.appeals].split("; ").includes(c.appeal))
@@ -267,7 +270,7 @@ function renderTracker(sess, panel) {
     // New decisions arrive with the weekly update, so say how current the list is, right here.
     h("p", { class: "hint" }, h("strong", {}, `Decisions through ${fmtDate(A.meta.latest_decision)}`),
       "; decisions issued since then are not shown yet."),
-    h("p", { class: "hint" }, `Panel from the court's decisions in this session. ${plural(decided, "decision")} so far: ` +
+    h("p", { class: "hint" }, `Panel from the court's ${panel.source === "court" ? "daily schedule" : "decisions in this session"}. ${plural(decided, "decision")} so far: ` +
       `${plural(kinds.signed, "signed opinion")}, ${kinds.pc} per curiam, ${kinds.r36} Rule 36. ${pendLine}`),
     h("div", { class: "scroll" }, h("table", { class: "stats tracker" },
       h("thead", {}, h("tr", {}, h("th", {}, cols[0]), h("th", { class: "num" }, "Signed opinions so far"),
@@ -319,22 +322,46 @@ function decidedPanel(sess) {
   }
   return byPanel.size ? { panels: [...byPanel.values()] } : null;
 }
+/* Panel read from the court's daily schedule on the session's day (panels.json), or null. The court lists surnames:
+   a Federal Circuit judge's surname maps to that judge; any other name is a visiting judge (the "Visiting judges"
+   group), matched to a visiting judge in the archive by surname when there is one (for the tracker). */
+function courtPanel(sess) {
+  if (!sess) return null;
+  const day = PAN.days[sess.date];
+  const p = day && day.sessions.find((x) => x.panel === sess.panel && x.judges.length >= 2);
+  if (!p) return null;
+  const fc = new Set(jkey.filter((k) => k !== VIS));
+  const keys = [], idx = [], names = [];
+  for (const raw of p.judges) {
+    const up = raw.toUpperCase().replace(/’/g, "'");
+    if (fc.has(up)) { keys.push(up); idx.push(A.judges.indexOf(up)); names.push(titleName(up)); }
+    else { keys.push(VIS); idx.push(A.judges.indexOf(up + " (visiting)")); names.push(raw + " (visiting)"); }
+  }
+  return { keys, idx, names, read: p.read };
+}
 const sameJudges = (a, b) => a.filter(Boolean).slice().sort().join("|") === b.slice().sort().join("|");
 function listNames(xs) { return xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + ", and " + xs[xs.length - 1]; }
 /* Fill the pickers with the decided panel when the user has not chosen judges. Done once per session shown, so that
    clearing the judges (Clear button, or emptying each box) is not undone at once. */
 let autofilledFor = null;
 function autofillPanel() {
-  const key = `${S.m}|${S.date}|${S.s}`;
+  const sess = currentSession(), cp = courtPanel(sess);
+  const key = `${S.m}|${S.date}|${S.s}|${cp ? "court" : ""}`;   // runs again when the court's panel arrives
   if (key === autofilledFor) return;
   autofilledFor = key;
-  const kp = decidedPanel(currentSession());
-  if (kp && kp.panels.length === 1 && kp.panels[0].keys.length === 3 && S.j.every((x) => !x)) S.j = kp.panels[0].keys.slice();
+  if (!S.j.every((x) => !x)) return;
+  const kp = decidedPanel(sess);
+  if (cp && cp.keys.length === 3) S.j = cp.keys.slice();
+  else if (kp && kp.panels.length === 1 && kp.panels[0].keys.length === 3) S.j = kp.panels[0].keys.slice();
 }
 /* Before moving to another session, clear judges that were only the old session's decided panel. */
 function clearAutofill() {
-  const kp = decidedPanel(currentSession());
-  if (kp && kp.panels.length === 1 && sameJudges(S.j, kp.panels[0].keys)) S.j = ["", "", ""];
+  const kp = decidedPanel(currentSession()), cp = courtPanel(currentSession());
+  if ((kp && kp.panels.length === 1 && sameJudges(S.j, kp.panels[0].keys)) || (cp && sameJudges(S.j, cp.keys))) S.j = ["", "", ""];
+}
+function panelFromCourt() {
+  const cp = courtPanel(currentSession());
+  return cp && sameJudges(S.j, cp.keys) ? cp : null;
 }
 function panelFromDecisions() {
   const kp = decidedPanel(currentSession());
@@ -346,9 +373,7 @@ function decisionNote(p) {
     (more ? ` and ${more} other decision${more > 1 ? "s" : ""} from this session` : "");
 }
 
-/* Where the judges' names came from. Until the morning panel reader exists, always the user.
-   The reader will set PANEL_FROM_COURT = { read: "<time>" } for sessions whose panel it found. */
-const PANEL_FROM_COURT = null;
+/* Where the judges' names came from: the court's daily schedule (panels.json), the court's decisions, or the user. */
 function oneHourBefore(t) {           // "10:00A.M." -> "9:00 a.m."
   const m = /^(\d+):(\d+)([AP])/.exec(t || "");
   if (!m) return "";
@@ -361,8 +386,10 @@ function panelTiming() {
   if (!sess) return "";
   const today = todayET(), when = oneHourBefore(sess.time);
   if (sess.date > today) return `The court has not posted this panel yet: judges' names go up on its daily schedule about one hour before the session (around ${when} on ${fmtDate(sess.date)}).`;
-  if (sess.date === today) return `The court posts this panel's names on its daily schedule about one hour before the session (around ${when} today).`;
-  return "This session has passed and none of its cases has been decided yet. The panel will be filled in from the first decision; the court's daily schedule shows only the current day's panels.";
+  if (sess.date === today) return `The court posts this panel's names on its daily schedule about one hour before the session (around ${when} today). ` +
+    "This site reads that page once a minute from shortly before then and fills in the judges a few minutes after they appear; this page checks for them every two minutes.";
+  return "This session has passed, its panel was not read from the court's daily schedule, and none of its cases has been decided yet. " +
+    "The panel will be filled in from the first decision.";
 }
 function renderPanelSource() {
   const el = $("panel-source");
@@ -371,13 +398,28 @@ function renderPanelSource() {
       "Not tied to an argument session or case: try any combination of judges, case type, and issue.");
     return;
   }
-  if (PANEL_FROM_COURT) { el.replaceChildren(`Judges read from the court's daily schedule at ${PANEL_FROM_COURT.read}.`); return; }
+  const cp = courtPanel(currentSession());
+  const kp = decidedPanel(currentSession());
+  // a decided case naming a different panel than the court's schedule (e.g. a judge replaced for one case)
+  const differs = cp && kp ? kp.panels.filter((p) => !sameJudges(cp.keys, p.keys)) : [];
+  const diffNote = differs.length ? " Decided cases in this session name a different panel: " +
+    differs.map((p) => `${listNames(p.names)} (${p.from.map((d) => d[F.appeals].split("; ")[0]).join(", ")})`).join("; ") +
+    " (a judge may have been replaced for a case)." : "";
+  if (panelFromCourt()) {
+    el.replaceChildren(h("strong", {}, "Panel from the court's daily schedule: "),
+      `${listNames(cp.names)}, read at ${fmtStamp(cp.read)}.` + diffNote);
+    return;
+  }
+  if (cp) {
+    el.replaceChildren(h("strong", {}, "Judges entered by you – not from the court. "),
+      `The court's daily schedule lists this panel as ${listNames(cp.names)} (read at ${fmtStamp(cp.read)}).` + diffNote);
+    return;
+  }
   const fromDec = panelFromDecisions();
   if (fromDec) {
     el.replaceChildren(h("strong", {}, "Panel from the court's decisions: "), `${listNames(fromDec.names)}, as named in ${decisionNote(fromDec)}.`);
     return;
   }
-  const kp = decidedPanel(currentSession());
   let known = "";
   if (kp && kp.panels.length === 1) known = ` The court's decisions in this session name the panel as ${listNames(kp.panels[0].names)}.`;
   else if (kp) known = " The decided cases in this session name different panels (a judge may have been replaced for a case): " +
@@ -526,7 +568,8 @@ function renderIssuePickers() {
   const c = currentCase(), sess = currentSession();
   $("case-line").textContent = c ? `Case: ${c.appeal} ${c.name} (${c.origin}, ${c.argued ? "argued" : "on the briefs"}), Panel ${sess.panel}. ` +
     "The case type is a guess from the origin and case name; change it if it is wrong." +
-    (PANEL_FROM_COURT || !S.j.some(Boolean) ? "" : panelFromDecisions() ? " Judges: from the court's decisions in this session." : " Judges: entered by you, not from the court.") :
+    (!S.j.some(Boolean) ? "" : panelFromCourt() ? " Judges: from the court's daily schedule." :
+      panelFromDecisions() ? " Judges: from the court's decisions in this session." : " Judges: entered by you, not from the court.") :
     (S.m === "free" ? "Any panel, no case: choose the case type and the issue." :
      "No case selected: choose the case type yourself, or click a case above.");
 }
@@ -680,7 +723,8 @@ function renderPrint() {
     rows.push(["Session", sess ? `${fmtDate(sess.date)} · Panel ${sess.panel} · ${sess.time.replace("A.M.", " a.m.").replace("P.M.", " p.m.")} · Courtroom ${sess.courtroom}` : "none"]);
     rows.push(["Case", c ? `${c.appeal} ${c.name} (${c.origin}, ${c.argued ? "argued" : "on the briefs"})` : "none selected"]);
   }
-  rows.push(["Judges", js.length ? listNames(js.map(judgeLabel)) : "none chosen"]);
+  rows.push(["Judges", js.length ? listNames(js.map(judgeLabel)) + (S.m === "free" ? "" : panelFromCourt() ? " (from the court's daily schedule)" :
+    panelFromDecisions() ? " (from the court's decisions)" : " (entered by the user)") : "none chosen"]);
   rows.push(["Case type", A.case_types[S.ct].name]);
   rows.push(["Issue", iss ? `${iss.code} · ${iss.issue}` : ""]);
   rows.push(["Decisions from", `${S.y} through ${fmtDate(A.meta.latest_decision)}`]);
@@ -700,6 +744,7 @@ async function main() {
   readHash();
   try {
     [A, CAL] = await Promise.all([fetch("data/archive.json").then((r) => r.json()), fetch("data/calendar.json").then((r) => r.json())]);
+    PAN = await loadPanels() || PAN;
   } catch (e) {
     $("status").textContent = "Could not load the data files.";
     return;
@@ -725,4 +770,23 @@ async function main() {
   buildPickerOptions();
   renderAll();
 }
-main();
+/* panels.json is small and changes on argument mornings, so it is always revalidated (never taken from the cache). */
+function loadPanels() {
+  return fetch("data/panels.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+}
+/* On an argument day, until every session's panel is in, look for new panels every two minutes (until 30 minutes after
+   the last session's start). The view re-renders only when the file changed. */
+function watchPanels() {
+  const today = todayET(), ss = sessionsOn(today);
+  const nowMin = (() => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(new Date()); return +p.find((x) => x.type === "hour").value * 60 + +p.find((x) => x.type === "minute").value; })();
+  const startMin = (t) => { const m = /^(\d+):(\d+)([AP])/.exec(t || ""); return m ? (+m[1] % 12 + (m[3] === "P" ? 12 : 0)) * 60 + +m[2] : 0; };
+  const missing = ss.filter((s) => !courtPanel(s));
+  if (!missing.length || nowMin > Math.max(...missing.map((s) => startMin(s.time))) + 30) return;
+  setTimeout(async () => {
+    const p = await loadPanels();
+    if (p && JSON.stringify(p) !== JSON.stringify(PAN)) { PAN = p; renderAll(); }
+    watchPanels();
+  }, 120000);
+}
+main().then(() => { if (A) watchPanels(); });
