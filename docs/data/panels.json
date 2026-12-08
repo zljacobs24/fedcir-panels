@@ -177,6 +177,19 @@
        "origin": "DCT"
       }
      ]
+    },
+    {
+     "panel": "G",
+     "time": "2:00 p.m.",
+     "courtroom": "201",
+     "judges": [
+      "Moore",
+      "Dyk",
+      "Taranto"
+     ],
+     "read": "2026-12-08 18:03 UTC",
+     "calendar_match": "yes",
+     "cases": []
     }
    ]
   }
