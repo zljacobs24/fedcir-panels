@@ -107,6 +107,78 @@
      ]
     }
    ]
+  },
+  "2026-12-08": {
+   "sessions": [
+    {
+     "panel": "E",
+     "time": "10:00 a.m.",
+     "courtroom": "201",
+     "judges": [
+      "Prost",
+      "Hughes",
+      "Stoll"
+     ],
+     "read": "2026-12-08 13:57 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1405",
+       "name": "Shanghai Tainai Bearing Co., Ltd. v. US",
+       "origin": "CIT"
+      },
+      {
+       "appeal": "25-1737",
+       "name": "Dynamics Inc. v. Samsung Electronics Co., Ltd.",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "25-1795",
+       "name": "NJOY, LLC v. ITC",
+       "origin": "ITC"
+      },
+      {
+       "appeal": "25-2018",
+       "name": "NJOY, LLC v. JUUL Labs, Inc.",
+       "origin": "PTO"
+      }
+     ]
+    },
+    {
+     "panel": "F",
+     "time": "10:00 a.m.",
+     "courtroom": "402",
+     "judges": [
+      "Lourie",
+      "Bryson",
+      "Chen"
+     ],
+     "read": "2026-12-08 13:57 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "24-2377",
+       "name": "Baptiste v. DHS",
+       "origin": "MSPB"
+      },
+      {
+       "appeal": "25-1667",
+       "name": "Valencia v. Collins",
+       "origin": "CAVC"
+      },
+      {
+       "appeal": "25-1790",
+       "name": "Ouster, Inc. v. Hesai Technology Co., Ltd.",
+       "origin": "PTO"
+      },
+      {
+       "appeal": "25-2000",
+       "name": "Cellulose Material Solutions, LLC v. SC Marketing Group, Inc.",
+       "origin": "DCT"
+      }
+     ]
+    }
+   ]
   }
  }
 }
