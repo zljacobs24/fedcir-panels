@@ -192,6 +192,73 @@
      "cases": []
     }
    ]
+  },
+  "2026-12-09": {
+   "sessions": [
+    {
+     "panel": "H",
+     "time": "10:00 a.m.",
+     "courtroom": "201",
+     "judges": [
+      "Dyk",
+      "Taranto",
+      "Hughes"
+     ],
+     "read": "2026-12-09 13:55 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1756",
+       "name": "ModernaTX, Inc. v. BioNTech SE",
+       "origin": "PTO"
+      },
+      {
+       "appeal": "25-1816",
+       "name": "Globalprivatequity.com, Inc. v. The Debt Exchange, Inc.",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "25-2085",
+       "name": "Dotson v. HHS",
+       "origin": "CFC"
+      }
+     ]
+    },
+    {
+     "panel": "I",
+     "time": "10:00 a.m.",
+     "courtroom": "402",
+     "judges": [
+      "Moore",
+      "Lourie",
+      "Cunningham"
+     ],
+     "read": "2026-12-09 13:55 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1689",
+       "name": "Asia Wheel Co., Ltd. v. US",
+       "origin": "CIT"
+      },
+      {
+       "appeal": "25-1694",
+       "name": "Asia Wheel Co., Ltd. v. US",
+       "origin": "CIT"
+      },
+      {
+       "appeal": "25-1743",
+       "name": "LaVoult.com, LLC v. Meta Platforms, Inc.",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "25-2052",
+       "name": "Sutter Home Winery, Inc. v. Roar Spirits, LLC",
+       "origin": "PTO"
+      }
+     ]
+    }
+   ]
   }
  }
 }
