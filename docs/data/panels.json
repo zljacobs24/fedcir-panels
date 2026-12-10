@@ -259,6 +259,37 @@
      ]
     }
    ]
+  },
+  "2026-12-10": {
+   "sessions": [
+    {
+     "panel": "A",
+     "time": "10:00 a.m.",
+     "courtroom": "201",
+     "judges": [
+      "Moore",
+      "Lourie",
+      "Dyk",
+      "Prost",
+      "Reyna",
+      "Taranto",
+      "Chen",
+      "Hughes",
+      "Stoll",
+      "Cunningham",
+      "Stark"
+     ],
+     "read": "2026-12-10 14:02 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "26-1575",
+       "name": "Jackler v. MSPB",
+       "origin": "MSPB"
+      }
+     ]
+    }
+   ]
   }
  }
 }
