@@ -1,5 +1,5 @@
 {
- "read": "2026-12-09 12:12 UTC",
+ "read": "2026-12-10 12:16 UTC",
  "calendars": [
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
@@ -8,7 +8,7 @@
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-January2027.pdf",
-   "revised": "December 3, 2026",
+   "revised": "December 9, 2026",
    "sessions": 12
   },
   {
@@ -1204,12 +1204,6 @@
      "argued": true
     },
     {
-     "appeal": "25-1749",
-     "origin": "PTO",
-     "name": "Universal Electronics, Inc. v. Roku, Inc.",
-     "argued": true
-    },
-    {
      "appeal": "25-2034",
      "origin": "CIT",
      "name": "Tenaris Bay City, Inc. v. US",
@@ -1220,6 +1214,12 @@
      "origin": "CFC",
      "name": "Competitive Innovations, LLC v. US",
      "argued": true
+    },
+    {
+     "appeal": "25-1749",
+     "origin": "PTO",
+     "name": "Universal Electronics, Inc. v. Roku, Inc.",
+     "argued": false
     },
     {
      "appeal": "26-1174",
