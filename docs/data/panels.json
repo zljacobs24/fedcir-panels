@@ -290,6 +290,58 @@
      ]
     }
    ]
+  },
+  "2026-12-11": {
+   "sessions": [
+    {
+     "panel": "J",
+     "time": "10:00 a.m.",
+     "courtroom": "201",
+     "judges": [
+      "Reyna",
+      "Chen",
+      "Stark"
+     ],
+     "read": "2026-12-11 14:15 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1754",
+       "name": "In Re Ice Castles, LLC",
+       "origin": "PTO"
+      },
+      {
+       "appeal": "25-1862",
+       "name": "Bray v. Collins",
+       "origin": "CAVC"
+      }
+     ]
+    },
+    {
+     "panel": "K",
+     "time": "10:00 a.m.",
+     "courtroom": "402",
+     "judges": [
+      "Moore",
+      "Taranto",
+      "Stoll"
+     ],
+     "read": "2026-12-11 14:15 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "25-1889",
+       "name": "Cozy Comfort Company LLC v. US",
+       "origin": "CIT"
+      },
+      {
+       "appeal": "25-2064",
+       "name": "Flexiworld Technologies, Inc. v. Indeed, Inc.",
+       "origin": "DCT"
+      }
+     ]
+    }
+   ]
   }
  }
 }
