@@ -79,7 +79,9 @@ def parse(page):
         # each courtroom tab: a tab title ("Courtroom 201") followed by its panel content
         for m in re.finditer(r'role="tab"[^>]*>\s*(Courtroom\s*\d+)\s*</div>\s*<div[^>]*role="tabpanel"[^>]*>(.*?)(?=<div[^>]*role="tab"[^>]*>|$)', w, re.S):
             room = re.sub(r"\D", "", m.group(1))
-            body = m.group(2)
+            # line breaks inside the HTML mean nothing (a browser treats them as spaces); since 2026-12-14
+            # the court puts each table cell on its own line, which had split every case row apart
+            body = re.sub(r"\s+", " ", m.group(2))
             body = re.sub(r"(?i)</t[dh]>", "\t", body)
             body = re.sub(r"(?i)</tr>|</p>|</span>|<br\s*/?>|</div>", "\n", body)
             body = html.unescape(re.sub(r"<[^>]+>", "", body))
@@ -141,6 +143,8 @@ def record(data, day, posted, cal_sessions):
     page_appeals = {c["appeal"] for s in posted for c in s["cases"]}
     if not posted:
         return False, ["no sessions on the page yet"]
+    if not page_appeals and any(s["judges"] for s in posted):
+        return False, ["judges found but no case rows read: the page's table format may have changed"]
     if not page_appeals or len(page_appeals & cal_appeals) < 0.5 * len(page_appeals):
         return False, [f"page does not show today's cases yet ({len(page_appeals & cal_appeals)} of {len(page_appeals)} on today's calendar)"]
     entry = data["days"].setdefault(day, {"sessions": []})

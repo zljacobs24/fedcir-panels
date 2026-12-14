@@ -342,6 +342,34 @@
      ]
     }
    ]
+  },
+  "2026-12-14": {
+   "sessions": [
+    {
+     "panel": "L",
+     "time": "2:00 p.m.",
+     "courtroom": "201",
+     "judges": [
+      "Prost",
+      "Mayer",
+      "Cunningham"
+     ],
+     "read": "2026-12-14 19:57 UTC",
+     "calendar_match": "yes",
+     "cases": [
+      {
+       "appeal": "26-1960",
+       "name": "Advanced Accelerator Applications USA, Inc. v. Lantheus Medical Imaging, Inc.",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "26-2028",
+       "name": "Advanced Accelerator Applications USA, Inc. v. Curium US LLC",
+       "origin": "DCT"
+      }
+     ]
+    }
+   ]
   }
  }
 }
