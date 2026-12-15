@@ -370,6 +370,34 @@
      ]
     }
    ]
+  },
+  "2026-12-15": {
+   "sessions": [
+    {
+     "panel": "M",
+     "time": "2:00 p.m.",
+     "courtroom": "402",
+     "judges": [
+      "Dyk",
+      "Taranto",
+      "Hughes"
+     ],
+     "read": "2026-12-15 18:05 UTC",
+     "calendar_match": "partly",
+     "cases": [
+      {
+       "appeal": "25-1570",
+       "name": "Ravgen, Inc. v. Laboratory Corporation of America Holdings",
+       "origin": "DCT"
+      },
+      {
+       "appeal": "25-1245",
+       "name": "Litton v. DOJ",
+       "origin": "MSPB"
+      }
+     ]
+    }
+   ]
   }
  }
 }
