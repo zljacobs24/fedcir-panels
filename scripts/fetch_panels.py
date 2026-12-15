@@ -242,7 +242,12 @@ def main():
         time.sleep(wait)
     while True:
         read_once(data, day, cal_sessions, do_push=a.push)
-        have = {s["panel"] for s in data["days"].get(day, {}).get("sessions", [])}
+        saved = data["days"].get(day, {}).get("sessions", [])
+        have = {s["panel"] for s in saved}
+        # A calendar session also counts as posted when all its cases are listed under another posted panel: the
+        # court sometimes posts two calendar panels in the same courtroom and time as one (M and N on 2026-12-15).
+        posted_appeals = {c["appeal"] for s in saved for c in s["cases"]}
+        have |= {s["panel"] for s in window if s["cases"] and {c["appeal"] for c in s["cases"]} <= posted_appeals}
         pending = [p for p in start if p not in have]
         if not pending:
             print(f"{now_et():%H:%M:%S} all {a.watch} panels saved: {', '.join(start)}", flush=True)

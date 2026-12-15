@@ -328,7 +328,12 @@ function decidedPanel(sess) {
 function courtPanel(sess) {
   if (!sess) return null;
   const day = PAN.days[sess.date];
-  const p = day && day.sessions.find((x) => x.panel === sess.panel && x.judges.length >= 2);
+  const ok = (x) => x.judges.length >= 2;
+  /* By panel letter; else the posted panel that lists this session's cases (the court sometimes posts two calendar
+     panels in the same courtroom and time as one, e.g. M and N on 2026-12-15). */
+  const apps = new Set(sess.cases.map((c) => c.appeal));
+  const p = day && (day.sessions.find((x) => x.panel === sess.panel && ok(x)) ||
+    day.sessions.find((x) => ok(x) && x.cases.some((c) => apps.has(c.appeal))));
   if (!p) return null;
   const fc = new Set(jkey.filter((k) => k !== VIS));
   const keys = [], idx = [], names = [];
@@ -337,7 +342,7 @@ function courtPanel(sess) {
     if (fc.has(up)) { keys.push(up); idx.push(A.judges.indexOf(up)); names.push(titleName(up)); }
     else { keys.push(VIS); idx.push(A.judges.indexOf(up + " (visiting)")); names.push(raw + " (visiting)"); }
   }
-  return { keys, idx, names, read: p.read };
+  return { keys, idx, names, read: p.read, postedAs: p.panel !== sess.panel ? p.panel : null };
 }
 const sameJudges = (a, b) => a.filter(Boolean).slice().sort().join("|") === b.slice().sort().join("|");
 function listNames(xs) { return xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + ", and " + xs[xs.length - 1]; }
@@ -407,7 +412,8 @@ function renderPanelSource() {
     " (a judge may have been replaced for a case)." : "";
   if (panelFromCourt()) {
     el.replaceChildren(h("strong", {}, "Panel from the court's daily schedule: "),
-      `${listNames(cp.names)}, read at ${fmtStamp(cp.read)}.` + diffNote);
+      `${listNames(cp.names)}, read at ${fmtStamp(cp.read)}` +
+      (cp.postedAs ? ` (posted with panel ${cp.postedAs}).` : ".") + diffNote);
     return;
   }
   if (cp) {
