@@ -1,10 +1,15 @@
 {
- "read": "2026-12-18 16:29 UTC",
+ "read": "2026-12-19 15:36 UTC",
  "calendars": [
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
    "revised": "December 4, 2026",
    "sessions": 14
+  },
+  {
+   "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-February2027.pdf",
+   "revised": "December 18, 2026",
+   "sessions": 12
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-January2027.pdf",
@@ -1509,6 +1514,606 @@
      "appeal": "26-1864",
      "origin": "CAVC",
      "name": "Staadt v. Collins",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "A",
+   "date": "2027-02-01",
+   "time": "10:00A.M.",
+   "courtroom": "201",
+   "cases": [
+    {
+     "appeal": "25-1893",
+     "origin": "PTO",
+     "name": "Datanet LLC v. Dropbox, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-1895",
+     "origin": "PTO",
+     "name": "Datanet LLC v. Dropbox, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2033",
+     "origin": "DVA",
+     "name": "Commonwealth of Virginia v. Secretary of Veterans Affairs",
+     "argued": true
+    },
+    {
+     "appeal": "26-1002",
+     "origin": "DCT",
+     "name": "Spot Brand LLC v. Gates Corp.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1628",
+     "origin": "MSPB",
+     "name": "Cai v. DHS",
+     "argued": false
+    },
+    {
+     "appeal": "26-1761",
+     "origin": "MSPB",
+     "name": "Thompson'McCarley v. MSPB",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "B",
+   "date": "2027-02-01",
+   "time": "10:00A.M.",
+   "courtroom": "402",
+   "cases": [
+    {
+     "appeal": "25-1741",
+     "origin": "PTO",
+     "name": "USA Ham LLC v. Plumrose Holding Ltd.",
+     "argued": true
+    },
+    {
+     "appeal": "25-1758",
+     "origin": "PTO",
+     "name": "Regents of the University of Michigan v. Novartis Pharmaceuticals Corporation",
+     "argued": true
+    },
+    {
+     "appeal": "26-1017",
+     "origin": "DCT",
+     "name": "BWB Co. Ltd. v. Alibaba Group Holding Limited",
+     "argued": true
+    },
+    {
+     "appeal": "26-1053",
+     "origin": "CAVC",
+     "name": "Wiggins v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "26-1408",
+     "origin": "CFC",
+     "name": "Van Leeuwen v. US",
+     "argued": false
+    },
+    {
+     "appeal": "26-1629",
+     "origin": "MSPB",
+     "name": "Guerra v. MSPB",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "C",
+   "date": "2027-02-01",
+   "time": "10:00A.M.",
+   "courtroom": "203",
+   "cases": [
+    {
+     "appeal": "25-1901",
+     "origin": "DCT",
+     "name": "Eisai R&D Management Co., Ltd. v. Shilpa Medicare Limited",
+     "argued": true
+    },
+    {
+     "appeal": "25-1924",
+     "origin": "PTO",
+     "name": "Diogenes Ltd. v. DK Crown Holdings Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2004",
+     "origin": "PTO",
+     "name": "CPR Certification, LLC v. CPR, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "25-2119",
+     "origin": "CAVC",
+     "name": "Manyweather v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "25-2022",
+     "origin": "MSPB",
+     "name": "Abrams v. DHS",
+     "argued": false
+    },
+    {
+     "appeal": "26-1732",
+     "origin": "CFC",
+     "name": "Voss v. US",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "D",
+   "date": "2027-02-02",
+   "time": "10:00A.M.",
+   "courtroom": "201",
+   "cases": [
+    {
+     "appeal": "25-1515",
+     "origin": "DCT",
+     "name": "Alcon Inc. v. Padagis Israel Pharmaceuticals Ltd.",
+     "argued": true
+    },
+    {
+     "appeal": "25-1759",
+     "origin": "PTO",
+     "name": "Tennant Co. v. Oxygenator Water Technologies, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2132",
+     "origin": "DCT",
+     "name": "Oxygenator Water Technologies, Inc. v. Tennant Co.",
+     "argued": true
+    },
+    {
+     "appeal": "25-1864",
+     "origin": "CAVC",
+     "name": "Pursell v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "26-1753",
+     "origin": "MSPB",
+     "name": "Kapil v. Defense",
+     "argued": false
+    },
+    {
+     "appeal": "26-1882",
+     "origin": "MSPB",
+     "name": "Resper v. DHS",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "E",
+   "date": "2027-02-02",
+   "time": "10:00A.M.",
+   "courtroom": "402",
+   "cases": [
+    {
+     "appeal": "25-1655",
+     "origin": "CFC",
+     "name": "GovWave, LLC v. US",
+     "argued": true
+    },
+    {
+     "appeal": "25-2153",
+     "origin": "PTO",
+     "name": "Visa Inc. v. Cortex MCP, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1259",
+     "origin": "PTO",
+     "name": "Cortex MCP, Inc. v. Visa Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1250",
+     "origin": "MSPB",
+     "name": "DeMaio v. MSPB",
+     "argued": true
+    },
+    {
+     "appeal": "26-1830",
+     "origin": "PTO",
+     "name": "In Re He",
+     "argued": false
+    },
+    {
+     "appeal": "26-2167",
+     "origin": "CAVC",
+     "name": "Fritz v. Collins",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "F",
+   "date": "2027-02-02",
+   "time": "2:00P.M.",
+   "courtroom": "201",
+   "cases": [
+    {
+     "appeal": "25-1290",
+     "origin": "PTO",
+     "name": "Facet Technologies, LLC v. LifeScan, Inc.",
+     "argued": true
+    }
+   ]
+  },
+  {
+   "panel": "G",
+   "date": "2027-02-03",
+   "time": "10:00A.M.",
+   "courtroom": "201",
+   "cases": [
+    {
+     "appeal": "25-1408",
+     "origin": "ITC",
+     "name": "Innoscience (Zhuhai) Technology Company, Ltd. v. ITC",
+     "argued": true
+    },
+    {
+     "appeal": "25-1803",
+     "origin": "PTO",
+     "name": "Innoscience (Zhuhai) Technology Company, Ltd. v. Efficient Power Conversion Corporation",
+     "argued": true
+    },
+    {
+     "appeal": "25-1891",
+     "origin": "PTO",
+     "name": "Innoscience (Zhuhai) Technology Company, Ltd. v. Efficient Power Conversion Corporation",
+     "argued": true
+    },
+    {
+     "appeal": "25-2072",
+     "origin": "PTO",
+     "name": "Bowmar Archery LLC v. Futtere",
+     "argued": true
+    },
+    {
+     "appeal": "26-1867",
+     "origin": "CAVC",
+     "name": "El Malik v. Collins",
+     "argued": false
+    },
+    {
+     "appeal": "26-1931",
+     "origin": "CAVC",
+     "name": "El Malik v. Collins",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "H",
+   "date": "2027-02-03",
+   "time": "10:00A.M.",
+   "courtroom": "402",
+   "cases": [
+    {
+     "appeal": "25-2094",
+     "origin": "PTO",
+     "name": "Exact Sciences Corp. v. Geneoscopy, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1073",
+     "origin": "PTO",
+     "name": "Tesla, Inc. v. Graphite Charging Company, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1116",
+     "origin": "DCT",
+     "name": "Swinford v. 360 Booth Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1175",
+     "origin": "CAVC",
+     "name": "Davis v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "26-1627",
+     "origin": "MSPB",
+     "name": "Coleman v. DVA",
+     "argued": false
+    },
+    {
+     "appeal": "26-2241",
+     "origin": "MSPB",
+     "name": "Walker v. MSPB",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "I",
+   "date": "2027-02-04",
+   "time": "10:00A.M.",
+   "courtroom": "201",
+   "cases": [
+    {
+     "appeal": "25-1828",
+     "origin": "CIT",
+     "name": "Mitsubishi Power Americas, Inc. v. US",
+     "argued": true
+    },
+    {
+     "appeal": "25-1885",
+     "origin": "CAVC",
+     "name": "Ripley v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "25-1933",
+     "origin": "DCT",
+     "name": "WSOU Investments LLC v. Google LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1013",
+     "origin": "PTO",
+     "name": "In Re WSOU Investments LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1577",
+     "origin": "PTO",
+     "name": "In Re Giammarco",
+     "argued": false
+    },
+    {
+     "appeal": "26-1614",
+     "origin": "MSPB",
+     "name": "Coplin v. MSPB",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "J",
+   "date": "2027-02-04",
+   "time": "10:00A.M.",
+   "courtroom": "402",
+   "cases": [
+    {
+     "appeal": "25-1311",
+     "origin": "DCT",
+     "name": "Davis Product Creation and Consulting, LLC v. Blazer",
+     "argued": true
+    },
+    {
+     "appeal": "25-1800",
+     "origin": "PTO",
+     "name": "Gratuity, LLC v. Toast, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-1957",
+     "origin": "CAVC",
+     "name": "Loyd v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "25-1970",
+     "origin": "PTO",
+     "name": "Rich Media Club, LLC v. Squires",
+     "argued": true
+    },
+    {
+     "appeal": "26-1860",
+     "origin": "MSPB",
+     "name": "Jones v. MSPB",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "K",
+   "date": "2027-02-05",
+   "time": "10:00A.M.",
+   "courtroom": "201",
+   "cases": [
+    {
+     "appeal": "25-1789",
+     "origin": "BCA",
+     "name": "Phylway Construction, LLC v. Secretary of the Army",
+     "argued": true
+    },
+    {
+     "appeal": "25-2025",
+     "origin": "PTO",
+     "name": "Immersion Corporation v. Valve Corporation",
+     "argued": true
+    },
+    {
+     "appeal": "25-2065",
+     "origin": "PTO",
+     "name": "Cisco Systems, Inc. v. Portsmouth Network Corp.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2073",
+     "origin": "DCT",
+     "name": "Wiesel v. Apple Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1619",
+     "origin": "MSPB",
+     "name": "Mathai v. DVA",
+     "argued": false
+    },
+    {
+     "appeal": "26-2283",
+     "origin": "CAVC",
+     "name": "Williams v. Collins",
+     "argued": false
+    }
+   ]
+  },
+  {
+   "panel": "L",
+   "date": "2027-02-05",
+   "time": "10:00A.M.",
+   "courtroom": "402",
+   "cases": [
+    {
+     "appeal": "25-1912",
+     "origin": "DCT",
+     "name": "Vandor Group, Inc. v. Batesville Casket Company, LLC.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2154",
+     "origin": "PTO",
+     "name": "In Re Mawetal, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1487",
+     "origin": "PTO",
+     "name": "In Re Mawetal, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1936",
+     "origin": "PTO",
+     "name": "In Re Mawetal, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1963",
+     "origin": "MSPB",
+     "name": "Belai v. Commerce",
+     "argued": false
+    },
+    {
+     "appeal": "26-2163",
+     "origin": "MSPB",
+     "name": "Hubschmitt v. DHS UNITED STATES COURT OF APPEALS FOR THE FEDERAL CIRCUIT SCHEDULED CASES February 2027 - Dallas, Texas and Surrounding Areas (Revised December 18, 2026)",
+     "argued": false
+    },
+    {
+     "appeal": "25-1902",
+     "origin": "CAVC",
+     "name": "Jerins v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "25-1919",
+     "origin": "PTO",
+     "name": "Juniper Networks, Inc. v. Monarch Networking Solutions LLC",
+     "argued": true
+    },
+    {
+     "appeal": "25-2043",
+     "origin": "DCT",
+     "name": "HQ Specialty Pharma Corp. v. Fresenius Kabi USA, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "26-1059",
+     "origin": "CFC",
+     "name": "Platinum Services, Inc. v. US",
+     "argued": true
+    },
+    {
+     "appeal": "26-1716",
+     "origin": "MSPB",
+     "name": "McGhee v. OPM",
+     "argued": false
+    },
+    {
+     "appeal": "26-2061",
+     "origin": "CAVC",
+     "name": "Caro v. Collins",
+     "argued": false
+    },
+    {
+     "appeal": "25-1784",
+     "origin": "PTO",
+     "name": "STA Group LLC v. Motorola Solutions, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-1959",
+     "origin": "PTO",
+     "name": "Inergy Technology, Inc. v. Force MOS Technology Co., Ltd.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2078",
+     "origin": "CFC",
+     "name": "Acadiana Management Group, LLC v. US",
+     "argued": true
+    },
+    {
+     "appeal": "26-1075",
+     "origin": "DCT",
+     "name": "Gema USA, Inc. v. First in Finishing Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1312",
+     "origin": "MSPB",
+     "name": "Green v. OPM",
+     "argued": false
+    },
+    {
+     "appeal": "26-2035",
+     "origin": "CAVC",
+     "name": "Crossan v. Collins",
+     "argued": false
+    },
+    {
+     "appeal": "25-1787",
+     "origin": "PTO",
+     "name": "STA Group LLC v. Motorola Solutions, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "25-2008",
+     "origin": "PTO",
+     "name": "Fox Factory, Inc. v. SRAM, LLC",
+     "argued": true
+    },
+    {
+     "appeal": "25-2149",
+     "origin": "CAVC",
+     "name": "Hart v. Collins",
+     "argued": true
+    },
+    {
+     "appeal": "26-1776",
+     "origin": "DCT",
+     "name": "NuVinAir, LLC v. OdorzX, Inc.",
+     "argued": true
+    },
+    {
+     "appeal": "26-1982",
+     "origin": "CAVC",
+     "name": "Massey v. Collins",
+     "argued": false
+    },
+    {
+     "appeal": "26-2233",
+     "origin": "CAVC",
+     "name": "Ford v. Collins",
      "argued": false
     }
    ]
