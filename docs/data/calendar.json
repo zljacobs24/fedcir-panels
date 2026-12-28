@@ -1,5 +1,5 @@
 {
- "read": "2026-12-27 17:06 UTC",
+ "read": "2026-12-28 21:08 UTC",
  "calendars": [
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
@@ -2005,8 +2005,14 @@
     {
      "appeal": "26-2163",
      "origin": "MSPB",
-     "name": "Hubschmitt v. DHS UNITED STATES COURT OF APPEALS FOR THE FEDERAL CIRCUIT SCHEDULED CASES February 2027 - Dallas, Texas and Surrounding Areas (Revised December 18, 2026)",
+     "name": "Hubschmitt v. DHS UNITED STATES COURT OF APPEALS FOR THE FEDERAL CIRCUIT SCHEDULED CASES February 2027 - Dallas, Texas and Surrounding Areas (Revised December 28, 2026)",
      "argued": false
+    },
+    {
+     "appeal": "25-1818",
+     "origin": "ITC",
+     "name": "ECTO World LLC v. ITC",
+     "argued": true
     },
     {
      "appeal": "25-1902",
@@ -2024,12 +2030,6 @@
      "appeal": "25-2043",
      "origin": "DCT",
      "name": "HQ Specialty Pharma Corp. v. Fresenius Kabi USA, LLC",
-     "argued": true
-    },
-    {
-     "appeal": "26-1059",
-     "origin": "CFC",
-     "name": "Platinum Services, Inc. v. US",
      "argued": true
     },
     {
