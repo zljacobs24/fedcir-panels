@@ -1,11 +1,6 @@
 {
- "read": "2026-12-30 18:01 UTC",
+ "read": "2026-12-31 18:10 UTC",
  "calendars": [
-  {
-   "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
-   "revised": "December 4, 2026",
-   "sessions": 14
-  },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-February2027.pdf",
    "revised": "December 18, 2026",
@@ -13,8 +8,14 @@
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-January2027.pdf",
-   "revised": "December 9, 2026",
+   "revised": "December 31, 2026",
    "sessions": 12
+  },
+  {
+   "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-December2026.pdf",
+   "revised": "December 4, 2026",
+   "sessions": 14,
+   "archived": true
   },
   {
    "source": "https://www.cafc.uscourts.gov/wp-content/uploads/OralArguments/PublicCalendar-November2026.pdf",
